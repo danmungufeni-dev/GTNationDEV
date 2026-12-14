@@ -1,30 +1,68 @@
 # GTNationDEV — Home of IT Solutions
 
-Responsive GTNationDEV website using the dark-first Stitch design direction (obsidian/navy surfaces, restrained indigo/violet accents, Space Grotesk, Commissioner and Space Mono).
+GTNationDEV is a technology and digital creative brand offering software and web development, mobile apps, graphic design, branding, multimedia, IT support, hardware repair, and selected digital products.
+
+This repository is the existing responsive static website. The site keeps its current dark-first visual system and uses client-side routing in `index.html`; Vercel rewrites clean URLs to that entry point.
+
+## Routes
+
+| Route | Purpose |
+|---|---|
+| `/` | Home |
+| `/about` | About GTNationDEV |
+| `/services` | Services catalogue |
+| `/service/software` | Software and web development |
+| `/service/design` | Graphic design and branding |
+| `/service/media` | Videography and photography |
+| `/service/it` | IT solutions and hardware repair |
+| `/service/digital` | Digital products |
+| `/services/detail?category=software` | Compatibility route for Stitch service-detail links; supports `design`, `media`, `it`, and `digital` too |
+| `/portfolio` | Portfolio concepts |
+| `/portfolio/case-study?project=digital-storefront` | Case-study detail |
+| `/testimonials` | Client feedback page (does not invent testimonials) |
+| `/process` | How we work |
+| `/insights` | Insights and tutorials |
+| `/contact` | Contact and enquiry form |
+| `/quote` | Request a quote |
+| `/faq` | Frequently asked questions |
+| `/support` | Support centre |
+| `/status` | Informational system-status page |
+| `/search?q=...` | Site search |
+| `/privacy` | Privacy notice |
+| `/terms` | Terms of service |
+
+Unknown routes show a branded 404 view. Clean routes are rewritten to `index.html` by `vercel.json`.
 
 ## Run locally
-This is a static site. Open `index.html` locally or run a static server, for example:
+
+This is a static site. From the repository root, run:
+
 ```bash
 python -m http.server 4173
 ```
-Then visit http://localhost:4173. For local route testing, use Vercel CLI or another server configured to rewrite paths to `index.html`.
+
+Then open http://localhost:4173. For testing clean routes locally, use Vercel CLI or another local server configured to rewrite paths to `index.html`.
 
 ## Deploy to Vercel
+
 - Import `danmungufeni-dev/GTNationDEV` into Vercel.
 - Framework preset: **Other** (static site).
 - Build command: leave blank.
-- Output directory: `.`
+- Output directory: `.`.
 - Install command: leave blank.
-- `vercel.json` rewrites app routes to `index.html`.
+- Keep `vercel.json` so clean routes resolve to the app entry point.
+
+If the repository is already connected to Vercel, pushes to the configured production branch may trigger a deployment. Verify the deployment in Vercel before treating the live site as updated.
 
 ## Enquiry form
-The contact and quote forms use the existing Formspree endpoint `https://formspree.io/f/xgayyywg`. Verify the endpoint is active in the Formspree account before launch. The browser displays success only after a successful provider response.
 
-## Notes before launch
-- The supplied Stitch export contains 20 screens; this implementation consolidates them into a responsive routed website, with dedicated routes for the core pages and shared reusable layouts.
-- Portfolio entries are clearly marked as concepts, not verified client work.
-- System Status is explicitly informational because no live monitoring API is connected.
-- The privacy and terms pages are starter notices and should be reviewed for your actual data handling and business terms.
-- Social profile destinations are based on the supplied handles. Confirm the live profiles before public launch.
-- The AJMStore destination is not hard-coded because a confirmed production URL was not present in the supplied project details.
-- No backend, analytics, uptime monitor or secret environment variables are required for this static implementation.
+The contact and quote forms use the configured Formspree endpoint `https://formspree.io/f/xgayyywg`. Verify that the endpoint is active and test it before launch. The page reports success only after a successful provider response.
+
+## Before launch
+
+- Portfolio entries are clearly labelled as concepts, not verified client work.
+- Testimonials are not fabricated; publish genuine feedback only with permission.
+- The System Status page is informational because no live monitoring API is connected.
+- Privacy and terms pages are starter notices and should be reviewed against actual data handling and business terms.
+- Confirm social profile destinations and any production destination for the Explore AJMStore action before public launch.
+- No backend, analytics, uptime monitor, or secret environment variables are required for this static implementation.
